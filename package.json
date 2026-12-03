@@ -8,6 +8,7 @@
     "dev:r2-api": "node scripts/r2-upload-local-server.mjs",
     "build": "vite build",
     "lint": "eslint .",
+    "test:reportage-bunny": "node scripts/test-reportage-bunny.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

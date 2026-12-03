@@ -15,6 +15,7 @@ const routes = {
 	'/api/upload-to-r2': (await import('../api/upload-to-r2.js')).default,
 	'/api/upload-pdf-to-github': (await import('../api/upload-pdf-to-github.js')).default,
 	'/api/subscribe-reisupdates': (await import('../api/subscribe-reisupdates.js')).default,
+	'/api/reportage-bunny': (await import('../api/reportage-bunny.js')).default,
 };
 
 function attachResHelpers(nodeRes) {
@@ -57,25 +58,35 @@ const server = http.createServer(async (nodeReq, nodeRes) => {
 		return;
 	}
 
-	const chunks = [];
-	for await (const chunk of nodeReq) chunks.push(chunk);
-	const raw = Buffer.concat(chunks).toString('utf8');
+	const rawUrl = nodeReq.url || '';
+	const queryIndex = rawUrl.indexOf('?');
+	const queryString = queryIndex >= 0 ? rawUrl.slice(queryIndex + 1) : '';
+	const query = Object.fromEntries(new URLSearchParams(queryString));
 
-	let body;
-	try {
-		body = raw ? JSON.parse(raw) : {};
-	} catch {
-		attachResHelpers(nodeRes).status(400).json({ error: 'Ongeldige JSON body' });
-		return;
+	let body = {};
+	if (nodeReq.method !== 'GET' && nodeReq.method !== 'HEAD') {
+		const chunks = [];
+		for await (const chunk of nodeReq) chunks.push(chunk);
+		const raw = Buffer.concat(chunks).toString('utf8');
+		try {
+			body = raw ? JSON.parse(raw) : {};
+		} catch {
+			attachResHelpers(nodeRes).status(400).json({ error: 'Ongeldige JSON body' });
+			return;
+		}
 	}
+
+	const res = attachResHelpers(nodeRes);
+	res.setHeader = (key, value) => {
+		if (!nodeRes.headersSent) nodeRes.setHeader(key, value);
+	};
 
 	const req = {
 		method: nodeReq.method,
 		body,
+		query,
 		headers: { authorization: nodeReq.headers.authorization || '' },
 	};
-	const res = attachResHelpers(nodeRes);
-
 	try {
 		await handler(req, res);
 	} catch (err) {
@@ -93,4 +104,5 @@ server.listen(PORT, '127.0.0.1', () => {
 	console.log('  POST /api/upload-to-r2');
 	console.log('  POST /api/upload-pdf-to-github');
 	console.log('  POST /api/subscribe-reisupdates');
+	console.log('  GET  /api/reportage-bunny?clevercastItemId=...');
 });

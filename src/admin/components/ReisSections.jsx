@@ -393,8 +393,21 @@ const ReisSections = ({
                 <input type="text" value={v.accountId || 'VzaPKg'} readOnly className="w-full border rounded px-3 py-2 bg-gray-100" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Item ID</label>
-                <input type="text" value={v.itemId || ''} onChange={e=>updateReportItem(idx,'itemId',e.target.value)} className="w-full border rounded px-3 py-2" placeholder="item_id" />
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Clevercast Item ID of Bunny-GUID
+                </label>
+                <input
+                  type="text"
+                  value={v.itemId || ''}
+                  onChange={(e) => updateReportItem(idx, 'itemId', e.target.value)}
+                  className="w-full border rounded px-3 py-2"
+                  placeholder="bijv. WqZ73j of Bunny video-GUID"
+                />
+                <p className="mt-1 text-xs text-gray-600">
+                  Geef een Clevercast item_id of een Bunny video-GUID in. Gemigreerde
+                  Clevercast-video&apos;s worden automatisch via Bunny afgespeeld zodra ze
+                  beschikbaar zijn.
+                </p>
               </div>
               <div className="md:col-span-2 text-right">
                 <button type="button" onClick={()=>removeReportItem(idx)} className="px-3 py-1 text-sm border rounded text-red-600 border-red-300">Verwijderen</button>

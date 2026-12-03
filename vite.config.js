@@ -22,6 +22,10 @@ export default defineConfig(({ mode }) => {
           target: r2UploadTarget,
           changeOrigin: true,
         },
+        '/api/reportage-bunny': {
+          target: r2UploadTarget,
+          changeOrigin: true,
+        },
       },
     },
   }

@@ -16,6 +16,7 @@ import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
 import PhotoAlbum from "../components/PhotoAlbum";
 import GalleryLightbox from "../components/GalleryLightbox";
+import ReportagePlayer from "../components/ReportagePlayer";
 import { isDatePassed, prijsRowBgClass } from "../lib/utils";
 
 const SECTION_WIDTH = "mx-auto w-full max-w-6xl px-8 lg:px-0";
@@ -485,14 +486,11 @@ const ReisDetail = () => {
               {trip.sections.reportage.map((vid, idx) => (
                 <div key={`${vid.accountId}-${vid.itemId}-${idx}`} className={SECTION_WIDTH}>
                   <div className="relative aspect-video bg-gray-500 rounded-xl overflow-hidden shadow-2xl">
-                    <iframe
-                      src={`https://player.clevercast.com/?account_id=${encodeURIComponent(
-                        vid.accountId,
-                      )}&item_id=${encodeURIComponent(vid.itemId)}`}
-                      className="absolute inset-0 w-full h-full"
-                      allow="autoplay; fullscreen"
-                      title={`Reportage Video ${idx + 1}`}
-                    ></iframe>
+                    <ReportagePlayer
+                      accountId={vid.accountId}
+                      itemId={vid.itemId}
+                      index={idx}
+                    />
                   </div>
                 </div>
               ))}
